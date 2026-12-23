@@ -1,13 +1,4 @@
 // Everything a visitor reads. Swap the `story` blocks for real projects; the game code never changes.
-const TODO = {
-  title: 'A real project goes here',
-  rows: [
-    ['The problem', 'Who the customer was and what was costing them time or money.'],
-    ['What Seth did', 'The decision that mattered, the system built, who used it.'],
-    ['What changed', 'One measured result, with how it was measured.'],
-  ],
-};
-
 const CONTENT = {
   intro: {
     name: 'You’ve got a site visit',
@@ -33,7 +24,14 @@ const CONTENT = {
         ['A longer phone menu', 'Callers press 0. All of them.'],
       ],
       win: 'The request was a chatbot. The problem was eleven minutes of checking, sixty times a day.',
-      story: TODO,
+      story: {
+        title: 'Big Loud Rock, a record label',
+        rows: [
+          ['The problem', 'Nobody had asked for anything, which was part of the problem. Twenty to thirty people worked from more than 50 spreadsheets that disagreed, and a new department had no system at all.'],
+          ['What Seth did', 'Worked out how the label really ran, then built its CRM from scratch in Airtable and Make, with sensitive data limited by role. He connected it to Claude through MCP so leaders could ask it questions.'],
+          ['What changed', 'The new audience engagement team went from no structure to planning tours, shoots and edits in one place. Two prediction tools he built helped spot the label’s biggest song of the year, “Freakin’ Out” by Dexter and the Moonrocks.'],
+        ],
+      },
     },
     {
       id: 'warehouse', name: 'The warehouse', skill: 'Shipping the integration',
@@ -49,7 +47,14 @@ const CONTENT = {
       ],
       shuffle: [3, 0, 4, 2, 1],
       win: 'The person comes before the ledger. Undoing a bad posting costs more than a short wait.',
-      story: TODO,
+      story: {
+        title: 'Royalties for a music publisher',
+        rows: [
+          ['The problem', 'Royalty statements, PDFs and deal terms had to be reconciled in spreadsheets before finance could book anything.'],
+          ['What Seth did', 'Built a pilot in Snowflake, Python and Airtable. It standardizes the statements, applies each deal’s terms and drafts the journal entries. Discrepancies go to a person, and the design requires approval before any release.'],
+          ['What changed', 'On real client data, the pilot loaded and independently checked more than 500,000 statement rows, ran 52 groups of royalty calculations and drafted 203 journal lines. It runs under supervision and isn’t in production yet.'],
+        ],
+      },
     },
     {
       id: 'office', name: 'The head office', skill: 'Proving it works',
@@ -63,7 +68,14 @@ const CONTENT = {
         ['Yes, we price match competitors.', 'No matching document.', true],
       ],
       win: 'One wrong date and one invented policy. “I can’t find it” was the right answer.',
-      story: TODO,
+      story: {
+        title: 'A data system for an investment team',
+        rows: [
+          ['The problem', 'A few operators track more than 3,000 companies and a network of investors. The details that matter arrive in emails, calendars and files, then disappear.'],
+          ['What Seth did', 'Built the analytics backend on near-live market data, an investor CRM, and automations that turn Gmail, Calendar and Drive into structured records.'],
+          ['What changed', 'Automations check and fill in the records every day. A “heartbeat” view shows what’s working, what’s broken and what needs attention, so nobody has to take the data on faith.'],
+        ],
+      },
     },
     {
       id: 'cabin', name: 'Your place', skill: 'Scoping your problem',
@@ -96,4 +108,35 @@ const CONTENT = {
       ],
     },
   ],
+  resume: {
+    line: 'Seth builds the systems teams run on, from the first conversation to daily use.',
+    link: ['linkedin.com/in/sethfried', 'https://www.linkedin.com/in/sethfried'],
+    jobs: [
+      ['Independent systems builder', 'Contract, 2026 to present', [
+        'Built a royalty automation pilot for a music publisher with Snowflake, Python and Airtable. It checked more than 500,000 statement rows of real client data.',
+        'Built a data system for an investment team: analytics on more than 3,000 companies, an investor CRM, and automations across Gmail, Calendar, Drive and WhatsApp.',
+      ]],
+      ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica. April 2025 to June 2026', [
+        'Built the label’s operations CRM from scratch in Airtable and Make, unifying more than 50 spreadsheets for 20 to 30 people and 15 to 20 artists.',
+        'Gave a new department its first system for tours, shoots, edits, people and locations.',
+        'Built two predictive marketing tools from paid and organic social data. They helped spot the label’s biggest song of the year.',
+        'Connected the CRM to Claude through MCP. Several of the label’s leaders used it to query catalog history.',
+      ]],
+      ['Director of Digital Marketing', 'ALTER Music, New York. May 2023 to April 2025', [
+        'Built and automated a network of more than 3,000 influencers, with custom tools for scoring, communication and payments.',
+        'Improved marketing spend by more than 15% using Airtable and Make, and raised engagement 20% on average.',
+      ]],
+      ['Digital Marketing Partner', 'Muuser, New York. August 2019 to May 2023', [
+        'Ran data-led campaigns for more than 200 artists, including Megan Thee Stallion, Sabrina Carpenter and Kendrick Lamar, at an average CPM under $1.',
+      ]],
+      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset. October 2016 to November 2018', [
+        'Top 10 salesperson in the US Northeast in 2018, with three promotions in a row.',
+        'Ran more than 90 test drives a month.',
+      ]],
+      ['BA, Shifting Paradigms in Music, Business and Communication', 'Muhlenberg College, 2016', [
+        'Self-designed major. Magna cum laude, Phi Beta Kappa, Presidential Scholarship.',
+      ]],
+    ],
+    skills: 'Claude, MCP, agents, Python, Snowflake, Airtable, Make, Gmail and Google Workspace APIs, Salesforce, Zapier, Xero',
+  },
 };

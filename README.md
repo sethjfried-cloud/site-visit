@@ -15,4 +15,4 @@ Open `index.html` in a browser. There is no build step.
 
 ## Status
 
-Prototype. The project stories are placeholders, and the last stop shows pre-written samples until the live agent is added.
+Prototype. The last stop shows pre-written samples until the live agent is added.

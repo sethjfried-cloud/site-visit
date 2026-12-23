@@ -224,8 +224,10 @@ const play = {
   },
 };
 function resume() {
-  show('Seth’s resume', el('p', { textContent: 'The short way round, with no puzzles. Real history goes here.' }),
-    ...stops.filter(x => x.story).map(x => el('section', {}, el('h3', { textContent: x.skill }), rows(x.story.rows))), el('div', { className: 'row' }, btn('Back to the snow', close, 'go')));
+  const r = CONTENT.resume;
+  show('Seth’s resume', el('p', { textContent: r.line }), el('p', {}, el('a', { textContent: r.link[0], href: r.link[1], target: '_blank', rel: 'noopener' })),
+    ...r.jobs.map(([role, where, points]) => el('section', {}, el('h3', { textContent: role }), el('p', { textContent: where }), el('ul', {}, ...points.map(p => el('li', { textContent: p }))))),
+    el('section', {}, el('h3', { textContent: 'Tools' }), el('p', { textContent: r.skills })), el('div', { className: 'row' }, btn('Back to the snow', close, 'go')));
 }
 
 // --- Input

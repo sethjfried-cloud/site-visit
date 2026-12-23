@@ -36,3 +36,4 @@ dl{margin:16px 0 0;display:grid;gap:12px}dt{color:var(--lamp)}dd{margin:0}
 section{border-top:1px solid var(--edge);margin-top:20px;padding-top:16px}section h3{margin:0;font-size:18px;font-weight:600}
 @media(max-width:600px){nav{gap:6px;padding-inline:10px}nav button{font-size:13px;padding:6px 8px;gap:6px;white-space:nowrap}dialog{padding:18px}dialog h2{font-size:28px}}
 @media(max-height:560px){main{inset-block-start:52px;gap:8px}main h1{font-size:28px}main p{margin-top:4px}}
+section p{margin-top:2px}ul{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}a{color:var(--lamp)}

@@ -28,7 +28,7 @@ const CONTENT = {
         title: 'Operations for a record label',
         rows: [
           ['The problem', 'A new department was starting up, and the label’s information lived across more than 50 spreadsheets. Nobody had asked for a system, so the first job was working out what people needed.'],
-          ['What Seth did', 'Learned how 20 to 30 people really worked, then built one CRM from scratch in Airtable and Make, with sensitive data limited by role. He connected it to Claude through MCP so leaders could ask it questions.'],
+          ['What Seth did', 'Learned how a label of 20 to 30 people really worked, then built one CRM from scratch in Airtable and Make, with sensitive data limited by role. He connected it to Claude through MCP so leaders could ask it questions.'],
           ['What changed', 'The new team could plan tours, shoots and edits in one place. Two prediction tools he built helped spot the label’s biggest song of the year.'],
         ],
       },
@@ -131,7 +131,7 @@ const CONTENT = {
         'Investing: built near-live analytics on 3,000+ companies, an investor CRM, and automations across Gmail, Calendar, Drive and WhatsApp that report their own health.',
       ]],
       ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica. April 2025 to June 2026', 'Built a record label’s operating system from the ground up.', [
-        'Brought the whole label’s operations into one Airtable and Make system, used by 20 to 30 people across 15 to 20 artists.',
+        'Built one Airtable and Make system to run operations for 15 to 20 artists, used by a core team of five or six.',
         'Gave a brand-new department everything it needed to run: tours, shoots, edits, people and locations.',
         'Built two prediction tools that helped spot the label’s biggest song of the year, “Freakin’ Out” by Dexter and the Moonrocks.',
         'Connected it to Claude through MCP, so leaders could put questions to the label’s own history.',

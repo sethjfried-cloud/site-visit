@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clinic eligibility check</title>
+<meta name="description" content="A working demo that checks a clinic's appointments for insurance problems before patients arrive. All data is made up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/eligibility/page.css"></head><body>
+<main>
+<header><h1>Who needs a call before Tuesday?</h1>
+<p>This demo checks coverage for every appointment on a clinic’s schedule and shows staff which ones need attention. The patients, clinic and insurers are all made up.</p></header>
+<p id="sum" aria-live="polite">Checking 12 visits…</p>
+<div class="split">
+<section aria-label="Visits"><ol id="visits"></ol></section>
+<section id="detail" aria-label="How this visit was checked" tabindex="-1"></section>
+</div>
+<section id="ask"><h2>Ask the data</h2>
+<p>The results are stored in a SQL database running in your browser. Pick a question or write your own. You can’t break anything: reloading the page resets it.</p>
+<div class="picks" id="picks"></div>
+<label for="sql">SQL query</label><textarea id="sql" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<button id="go" class="go">Run query</button><div id="out" aria-live="polite"></div></section>
+<footer><h2>What’s real here</h2>
+<p>The patient records follow FHIR R4, and the messages use the layout of the 270 and 271, the standard US coverage question and answer. The insurers are simulated, so no records leave your browser. A live version would connect through a clearinghouse, validate every message and protect patient data under HIPAA.</p>
+<p><a href="https://github.com/sethjfried-cloud/site-visit/tree/main/eligibility">Read the code</a> <a href="/">Play the site visit game</a></p></footer>
+</main><script src="/eligibility/vendor/sql-wasm.js"></script><script type="module" src="/eligibility/page.js"></script></body></html>

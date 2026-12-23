@@ -22,6 +22,10 @@ At the last stop, a visitor describes something stuck at their company. Claude e
 
 `npm test` runs the server against a stand-in API, free. `npm run evals` checks real answers and costs a few cents.
 
+## The eligibility demo
+
+`/eligibility/` checks a made-up clinic's schedule for insurance problems before patients arrive. It reads FHIR R4 records, builds a 270 coverage question for each visit, reads the 271 answer, stores the results in SQL and lists what staff should follow up. The insurers are simulated and everything runs in the browser. It covers a teaching subset of the 270/271 standard, not a production integration. SQL runs on [sql.js](https://github.com/sql-js/sql.js) (MIT, in `eligibility/vendor`).
+
 ## Files
 
 - `content.js`: every stop, puzzle and project story
@@ -29,3 +33,4 @@ At the last stop, a visitor describes something stuck at their company. Claude e
 - `api/scope.js`: the live agent
 - `evals/run.mjs`: checks on real answers, including attempts to make it invent experience
 - `style.css`, `index.html`: the page
+- `eligibility/`: the demo, with `x12.js` for messages, `pipeline.js` for the run and `triage.sql` for the staff worklist

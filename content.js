@@ -25,11 +25,11 @@ const CONTENT = {
       ],
       win: 'The request was a chatbot. The problem was eleven minutes of checking, sixty times a day.',
       story: {
-        title: 'Big Loud Rock, a record label',
+        title: 'Operations for a record label',
         rows: [
-          ['The problem', 'Nobody had asked for anything, which was part of the problem. Twenty to thirty people worked from more than 50 spreadsheets that disagreed, and a new department had no system at all.'],
-          ['What Seth did', 'Worked out how the label really ran, then built its CRM from scratch in Airtable and Make, with sensitive data limited by role. He connected it to Claude through MCP so leaders could ask it questions.'],
-          ['What changed', 'The new audience engagement team went from no structure to planning tours, shoots and edits in one place. Two prediction tools he built helped spot the label’s biggest song of the year, “Freakin’ Out” by Dexter and the Moonrocks.'],
+          ['The problem', 'A new department was starting up, and the label’s information lived across more than 50 spreadsheets. Nobody had asked for a system, so the first job was working out what people needed.'],
+          ['What Seth did', 'Learned how 20 to 30 people really worked, then built one CRM from scratch in Airtable and Make, with sensitive data limited by role. He connected it to Claude through MCP so leaders could ask it questions.'],
+          ['What changed', 'The new team could plan tours, shoots and edits in one place. Two prediction tools he built helped spot the label’s biggest song of the year.'],
         ],
       },
     },
@@ -116,32 +116,39 @@ const CONTENT = {
     },
   ],
   resume: {
-    line: 'Seth builds the systems teams run on, from the first conversation to daily use.',
+    line: 'Seth finds what’s really broken, builds the fix and gets people using it.',
     link: ['linkedin.com/in/sethfried', 'https://www.linkedin.com/in/sethfried'],
+    stats: [
+      ['500,000+', 'royalty rows loaded and checked'],
+      ['3,000+', 'companies tracked near live'],
+      ['3,000+', 'influencers in one automated network'],
+      ['200+', 'artists’ campaigns, under $1 CPM'],
+    ],
+    // Role, where and when, the headline, then the detail.
     jobs: [
-      ['Independent systems builder', 'Contract, 2026 to present', [
-        'Built a royalty automation pilot for a music publisher with Snowflake, Python and Airtable. It checked more than 500,000 statement rows of real client data.',
-        'Built a data system for an investment team: analytics on more than 3,000 companies, an investor CRM, and automations across Gmail, Calendar, Drive and WhatsApp.',
+      ['Independent systems builder', 'Contract, 2026 to present', 'Turns messy data into systems people can trust.', [
+        'Royalties: built a pilot that loaded and checked 500,000+ rows of real client statements, applied each deal’s terms and drafted the journal entries.',
+        'Investing: built near-live analytics on 3,000+ companies, an investor CRM, and automations across Gmail, Calendar, Drive and WhatsApp that report their own health.',
       ]],
-      ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica. April 2025 to June 2026', [
-        'Built the label’s operations CRM from scratch in Airtable and Make, unifying more than 50 spreadsheets for 20 to 30 people and 15 to 20 artists.',
-        'Gave a new department its first system for tours, shoots, edits, people and locations.',
-        'Built two predictive marketing tools from paid and organic social data. They helped spot the label’s biggest song of the year.',
-        'Connected the CRM to Claude through MCP. Several of the label’s leaders used it to query catalog history.',
+      ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica. April 2025 to June 2026', 'Built a record label’s operating system from the ground up.', [
+        'Brought the whole label’s operations into one Airtable and Make system, used by 20 to 30 people across 15 to 20 artists.',
+        'Gave a brand-new department everything it needed to run: tours, shoots, edits, people and locations.',
+        'Built two prediction tools that helped spot the label’s biggest song of the year, “Freakin’ Out” by Dexter and the Moonrocks.',
+        'Connected it to Claude through MCP, so leaders could put questions to the label’s own history.',
       ]],
-      ['Director of Digital Marketing', 'ALTER Music, New York. May 2023 to April 2025', [
-        'Built and automated a network of more than 3,000 influencers, with custom tools for scoring, communication and payments.',
-        'Improved marketing spend by more than 15% using Airtable and Make, and raised engagement 20% on average.',
+      ['Director of Digital Marketing', 'ALTER Music, New York. May 2023 to April 2025', 'Automated an influencer network 3,000 strong.', [
+        'Built the tools that scored creators, handled communication and tracked payments.',
+        'Improved marketing spend by more than 15% and lifted engagement 20% on average.',
       ]],
-      ['Digital Marketing Partner', 'Muuser, New York. August 2019 to May 2023', [
-        'Ran data-led campaigns for more than 200 artists, including Megan Thee Stallion, Sabrina Carpenter and Kendrick Lamar, at an average CPM under $1.',
+      ['Digital Marketing Partner', 'Muuser, New York. August 2019 to May 2023', 'Put data behind the music for 200+ artists.', [
+        'Paired songs with emerging creators for artists including Megan Thee Stallion, Sabrina Carpenter and Kendrick Lamar, at an average CPM under $1.',
+        'Raised engagement 30% with A/B-tested creative.',
       ]],
-      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset. October 2016 to November 2018', [
-        'Top 10 salesperson in the US Northeast in 2018, with three promotions in a row.',
-        'Ran more than 90 test drives a month.',
+      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset. October 2016 to November 2018', 'Top 10 in the US Northeast, with three promotions in a row.', [
+        'Ran 90+ test drives a month and helped lift sales conversions 30%.',
       ]],
-      ['BA, Shifting Paradigms in Music, Business and Communication', 'Muhlenberg College, 2016', [
-        'Self-designed major. Magna cum laude, Phi Beta Kappa, Presidential Scholarship.',
+      ['BA, Shifting Paradigms in Music, Business and Communication', 'Muhlenberg College, 2016', 'Designed his own major, then graduated magna cum laude.', [
+        'Phi Beta Kappa and Presidential Scholarship.',
       ]],
     ],
     skills: 'Claude, MCP, agents, Python, Snowflake, Airtable, Make, Gmail and Google Workspace APIs, Salesforce, Zapier, Xero',

@@ -260,7 +260,8 @@ function ask(st, i, clear, out) {
 function resume() {
   const r = CONTENT.resume;
   show('Seth’s resume', el('p', { textContent: r.line }), el('p', {}, el('a', { textContent: r.link[0], href: r.link[1], target: '_blank', rel: 'noopener' })),
-    ...r.jobs.map(([role, where, points]) => el('section', {}, el('h3', { textContent: role }), el('p', { textContent: where }), el('ul', {}, ...points.map(p => el('li', { textContent: p }))))),
+    el('ul', { className: 'stats' }, ...r.stats.map(([n, what]) => el('li', {}, el('b', { textContent: n }), what))),
+    ...r.jobs.map(([role, where, hook, points]) => el('section', {}, el('h3', { textContent: role }), el('p', { textContent: where }), el('p', { className: 'hook', textContent: hook }), el('ul', {}, ...points.map(p => el('li', { textContent: p }))))),
     el('section', {}, el('h3', { textContent: 'Tools' }), el('p', { textContent: r.skills })), el('div', { className: 'row' }, btn('Back to the snow', close, 'go')));
 }
 

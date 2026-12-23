@@ -82,6 +82,13 @@ const CONTENT = {
       line: '“So what’s stuck at your company?”',
       kind: 'scope',
       brief: 'Pick a problem to see how Seth would scope it.',
+      live: {
+        brief: 'Describe something that’s stuck at your company, or open a sample below.',
+        placeholder: 'We spend hours every week on…',
+        note: 'Your words go to Claude to write the plan. Please leave out anything confidential.',
+        down: 'The live agent can’t answer right now. The samples below show the same kind of plan.',
+        busy: 'That’s the limit for now. Try again in ten minutes, or open a sample below.',
+      },
       note: 'These are written samples. In the finished site, you type your own problem and a live agent scopes it.',
       samples: [
         ['Support is drowning in refund tickets', [
@@ -140,3 +147,6 @@ const CONTENT = {
     skills: 'Claude, MCP, agents, Python, Snowflake, Airtable, Make, Gmail and Google Workspace APIs, Salesforce, Zapier, Xero',
   },
 };
+
+// Shared with the server, which needs the same project stories.
+globalThis.CONTENT = CONTENT;

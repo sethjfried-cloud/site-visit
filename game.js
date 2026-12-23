@@ -8,7 +8,7 @@ const C = { bg:'#181818', far:'#1e1e1e', mid:'#232323', wall:'#3a3a3a', side:'#2
 const lit = stops.map(() => false);
 const me = { x: 70, y: 0, vx: 0, vy: 0, dir: 1, step: 0, goal: null };
 const keys = new Set(), puffs = [];
-let held = false, S = 4, W = 0, H = 0, G = 0, vw = 0, vh = 0, cam = 0, near = -2, tick = 0;
+let live = false, held = false, S = 4, W = 0, H = 0, G = 0, vw = 0, vh = 0, cam = 0, near = -2, tick = 0;
 const ptr = { x: -999, y: -999, vx: 0, vy: 0 };
 const rnd = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
 
@@ -219,10 +219,44 @@ const play = {
   },
   scope(st, i) {
     const out = el('div'); out.setAttribute('aria-live', 'polite');
-    show(st.name, el('p', { textContent: st.brief }), el('div', { className: 'list' }, ...st.samples.map(([t, r]) => btn(t, e => { for (const b of e.currentTarget.parentNode.children) b.classList.toggle('done', b === e.currentTarget); out.replaceChildren(rows(r)); lit[i] = true; caption(); }))),
-      out, el('p', { textContent: st.note }), el('div', { className: 'row' }, btn('See the resume', resume, 'go'), btn('Step outside', close)));
+    const list = el('div', { className: 'list' }, ...st.samples.map(([t, r]) => btn(t, e => { pick(e.currentTarget); out.replaceChildren(rows(r)); lit[i] = true; caption(); })));
+    const pick = on => [...list.children].forEach(b => b.classList.toggle('done', b === on));
+    show(st.name, el('p', { textContent: live ? st.live.brief : st.brief }), ...(live ? [ask(st, i, () => pick(null), out)] : []), list,
+      out, el('p', { textContent: live ? st.live.note : st.note }), el('div', { className: 'row' }, btn('See the resume', resume, 'go'), btn('Step outside', close)));
   },
 };
+// The live agent: a problem goes in, then either one follow-up question or a plan comes back.
+function ask(st, i, clear, out) {
+  const label = el('label', { htmlFor: 'problem', textContent: 'What’s stuck?' });
+  const box = el('textarea', { id: 'problem', rows: 3, maxLength: 600, required: true, minLength: 8, placeholder: st.live.placeholder });
+  const go = el('button', { className: 'go', textContent: 'Scope it' }), skip = btn('Skip the question', () => submit(''));
+  const note = el('p', { className: 'note' }); note.setAttribute('role', 'status');
+  const buttons = el('div', { className: 'row' }, go), form = el('form', {}, label, box, buttons, note);
+  let first = null, busy = false;
+  const reset = () => { first = null; label.textContent = 'What’s stuck?'; box.placeholder = st.live.placeholder; box.maxLength = 600; box.minLength = 8; go.textContent = 'Scope it'; skip.remove(); };
+  async function submit(words) {
+    if (busy) return;
+    busy = go.disabled = skip.disabled = true; clear(); out.replaceChildren(); note.textContent = 'Working out where to start…';
+    const body = first ? { ...first, answer: words } : { problem: words };
+    let r = {}, status = 0;
+    try { const q = await fetch('api/scope', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); status = q.status; r = await q.json(); } catch { /* shown below */ }
+    busy = go.disabled = skip.disabled = false;
+    if (!form.isConnected) return;
+    note.textContent = '';
+    if (r.question && !first) {
+      first = { problem: words, question: r.question };
+      label.textContent = r.question; box.value = ''; box.placeholder = ''; box.maxLength = 400; box.minLength = 0; go.textContent = 'Answer'; buttons.append(skip); box.focus();
+    } else if (r.plan) {
+      const p = r.plan, match = stops.find(x => x.story && x.id === p.project);
+      out.replaceChildren(rows([['Ask first', p.ask], ['Build', p.build], ['Risk', p.risk], ['Prove it', p.prove], ['First week', p.week]]),
+        ...(match ? [el('section', {}, el('h3', { textContent: 'Seth’s closest project: ' + match.story.title }), rows(match.story.rows.slice(1)))] : []));
+      box.value = body.problem; reset(); lit[i] = true; caption(); out.scrollIntoView({ block: 'nearest' });
+    } else if (r.question) { box.value = ''; reset(); note.textContent = r.question; }
+    else note.textContent = status === 429 ? st.live.busy : st.live.down;
+  }
+  form.onsubmit = e => { e.preventDefault(); submit(box.value.trim()); };
+  return form;
+}
 function resume() {
   const r = CONTENT.resume;
   show('Seth’s resume', el('p', { textContent: r.line }), el('p', {}, el('a', { textContent: r.link[0], href: r.link[1], target: '_blank', rel: 'noopener' })),
@@ -254,6 +288,8 @@ function start(d) {
   (d?.lit || []).forEach((v, i) => { lit[i] = !!v; }); if (d?.x) me.x = d.x;
   resize(); caption(); requestAnimationFrame(t => { last = t; frame(t); });
 }
+// Without the API (offline, no key, or opened as a file) the last stop shows its written samples.
+fetch('api/scope').then(r => r.json()).then(r => { live = r.live === true; if (live) document.querySelector('header span').style.visibility = 'hidden'; }).catch(() => {});
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ lit, x: me.x }));
 hot?.ready ? hot.ready(start) : start(hot?.data);

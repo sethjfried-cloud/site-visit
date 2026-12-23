@@ -37,3 +37,5 @@ section{border-top:1px solid var(--edge);margin-top:20px;padding-top:16px}sectio
 @media(max-width:600px){nav{gap:6px;padding-inline:10px}nav button{font-size:13px;padding:6px 8px;gap:6px;white-space:nowrap}dialog{padding:18px}dialog h2{font-size:28px}}
 @media(max-height:560px){main{inset-block-start:52px;gap:8px}main h1{font-size:28px}main p{margin-top:4px}}
 section p{margin-top:2px}ul{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}a{color:var(--lamp)}
+form{margin-top:16px}form .row{margin-top:10px}form .note{min-height:0}form .note:empty{display:none}label{display:block;margin-bottom:8px}
+textarea{width:100%;font:inherit;color:inherit;background:#242424;border:1px solid var(--edge);border-radius:12px;padding:10px 14px;resize:vertical}textarea::placeholder{color:#9a9892}

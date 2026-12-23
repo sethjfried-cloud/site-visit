@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const world = $('world'), sky = $('snow'), g = world.getContext('2d'), s = sky.getContext('2d');
 const panel = $('panel'), enter = $('enter'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(pointer: coarse)').matches;
 const stops = CONTENT.stops, WORLD = 1480, XS = [340, 640, 950, 1260];
 const C = { bg:'#181818', far:'#1e1e1e', mid:'#232323', wall:'#3a3a3a', side:'#2c2c2c', edge:'#505050', dark:'#1b1b1b',
   snow:'#d8d6cf', shade:'#9b9a95', earth:'#262626', lamp:'#f3e3b8', red:'#c8484a' };
@@ -9,6 +10,7 @@ const lit = stops.map(() => false);
 const me = { x: 70, y: 0, vx: 0, vy: 0, dir: 1, step: 0, goal: null };
 const keys = new Set(), puffs = [];
 let live = false, held = false, S = 4, W = 0, H = 0, G = 0, vw = 0, vh = 0, cam = 0, near = -2, tick = 0;
+let press = null; // where a finger or mouse button is held down, or a held arrow
 const ptr = { x: -999, y: -999, vx: 0, vy: 0 };
 const rnd = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
 
@@ -140,6 +142,7 @@ function update() {
   let want = 0;
   if (!panel.open && !held) {
     want = (keys.has('ArrowRight') || keys.has('KeyD')) - (keys.has('ArrowLeft') || keys.has('KeyA'));
+    if (press) { const d = press.dir ? press.dir * 99 : press.x / S + cam - me.x; if (Math.abs(d) > 4) want = Math.sign(d); }
     if (want) me.goal = null;
     else if (me.goal !== null) { const d = me.goal - me.x; if (Math.abs(d) < 2) me.goal = null; else want = Math.sign(d) * (Math.abs(d) > 200 ? 2.4 : 1); }
   }
@@ -161,7 +164,8 @@ function frame(t) { acc += Math.min(60, t - last); last = t; while (acc > 16.6) 
 
 function caption() {
   const at = stops[near], c = at || (lit.every(Boolean) ? CONTENT.outro : CONTENT.intro);
-  if (at || me.x < 200 || c === CONTENT.outro) { $('say').querySelector('h1').textContent = c.name; $('say').querySelector('p').textContent = at && lit[near] ? at.skill + ', done.' : c.line; }
+  if (at || me.x < 200 || c === CONTENT.outro) { $('say').querySelector('h1').textContent = c.name; $('say').querySelector('p').textContent = at && lit[near] ? at.skill + ', done.' : (touch && c.touch) || c.line; }
+  $('resume').className = lit[stops.length - 1] ? '' : 'quiet';
   enter.hidden = !at; enter.textContent = at && lit[near] ? 'Look again' : 'Go in';
   [...$('stops').children].forEach((b, i) => { b.classList.toggle('lit', lit[i]); i === near ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
 }
@@ -171,7 +175,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const btn = (text, onclick, cls = '') => el('button', { type: 'button', textContent: text, onclick, className: cls });
 const rows = r => el('dl', {}, ...r.map(([a, b]) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b }))));
 const close = () => panel.close();
-function show(title, ...kids) { panel.replaceChildren(el('h2', { id: 'ptitle', textContent: title, tabIndex: -1 }), ...kids); if (!panel.open) panel.showModal(); panel.scrollTop = 0; $('ptitle').focus({ preventScroll: true }); $('ptitle').style.outline = 'none'; }
+function show(title, ...kids) { panel.className = ''; panel.replaceChildren(el('h2', { id: 'ptitle', textContent: title, tabIndex: -1 }), ...kids); if (!panel.open) panel.showModal(); panel.scrollTop = 0; $('ptitle').focus({ preventScroll: true }); $('ptitle').style.outline = 'none'; }
 function win(i) {
   const st = stops[i], first = !lit[i]; lit[i] = true; caption();
   // Let the visitor see the lights come on before the story card covers them.
@@ -259,14 +263,17 @@ function ask(st, i, clear, out) {
 }
 function resume() {
   const r = CONTENT.resume;
-  show('Seth’s resume', el('p', { textContent: r.line }), el('p', {}, el('a', { textContent: r.link[0], href: r.link[1], target: '_blank', rel: 'noopener' })),
+  show(r.name, el('p', { className: 'lead', textContent: r.line }), el('p', {}, r.place + '  |  ', el('a', { textContent: r.link[0], href: r.link[1], target: '_blank', rel: 'noopener' })),
     el('ul', { className: 'stats' }, ...r.stats.map(([n, what]) => el('li', {}, el('b', { textContent: n }), what))),
-    ...r.jobs.map(([role, where, hook, points]) => el('section', {}, el('h3', { textContent: role }), el('p', { textContent: where }), el('p', { className: 'hook', textContent: hook }), el('ul', {}, ...points.map(p => el('li', { textContent: p }))))),
-    el('section', {}, el('h3', { textContent: 'Tools' }), el('p', { textContent: r.skills })), el('div', { className: 'row' }, btn('Back to the snow', close, 'go')));
+    ...[['Experience', r.jobs], ['Education', r.school]].map(([title, list]) => el('section', {}, el('h3', { textContent: title }),
+      ...list.map(([role, org, when, hook, points]) => el('article', {}, el('header', {}, el('h4', {}, role, el('span', { textContent: org })), el('time', { textContent: when })),
+        el('p', { className: 'hook', textContent: hook }), el('ul', {}, ...points.map(p => el('li', { textContent: p }))))))),
+    el('section', {}, el('h3', { textContent: 'Tools' }), el('p', { textContent: r.skills })), el('div', { className: 'row' }, btn('Close', close)));
+  panel.className = 'paper';
 }
 
 // --- Input
-const visit = () => { if (near >= 0 && !held) { keys.clear(); me.goal = null; play[stops[near].kind](stops[near], near); } };
+const visit = () => { if (near >= 0 && !held) { keys.clear(); press = null; me.goal = null; play[stops[near].kind](stops[near], near); } };
 enter.onclick = visit; $('resume').onclick = () => { if (!held) resume(); };
 $('stops').append(...stops.map((x, i) => { const b = btn('', () => { me.goal = XS[i]; }); b.append(el('i'), x.name.replace(/^The (.)/, (_, c) => c.toUpperCase())); return b; }));
 addEventListener('keydown', e => {
@@ -277,13 +284,20 @@ addEventListener('keydown', e => {
   if (!e.metaKey && !e.ctrlKey) keys.add(e.code);
 });
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', () => keys.clear());
+addEventListener('blur', () => { keys.clear(); press = null; });
 addEventListener('pointermove', e => {
   ptr.vx = e.clientX - ptr.x; ptr.vy = e.clientY - ptr.y; if (Math.abs(ptr.vx) > 300) ptr.vx = ptr.vy = 0;
   ptr.x = e.clientX; ptr.y = e.clientY;
-  if (!panel.open) { brush(ptr.x, ptr.y, 5, Math.min(2, Math.hypot(ptr.vx, ptr.vy) / 12)); if (e.buttons && e.target === world) me.goal = ptr.x / S + cam; }
+  if (!panel.open) { brush(ptr.x, ptr.y, 5, Math.min(2, Math.hypot(ptr.vx, ptr.vy) / 12)); }
+  if (press && !press.dir) press.x = e.clientX;
 });
-world.addEventListener('pointerdown', e => { me.goal = e.clientX / S + cam; });
+// Hold to keep walking that way; a quick tap walks to the spot.
+world.addEventListener('pointerdown', e => { press = { x: e.clientX, at: e.timeStamp }; });
+for (const [id, dir] of [['left', -1], ['right', 1]]) $(id).addEventListener('pointerdown', e => { e.preventDefault(); press = { dir }; });
+addEventListener('pointerup', e => { if (press && !press.dir && e.timeStamp - press.at < 250) me.goal = press.x / S + cam; press = null; });
+addEventListener('pointercancel', () => { press = null; });
+// Stop phones treating a long press as "select" or "open menu".
+for (const x of [world, $('left'), $('right')]) { x.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); x.addEventListener('contextmenu', e => e.preventDefault()); }
 addEventListener('resize', resize);
 function start(d) {
   (d?.lit || []).forEach((v, i) => { lit[i] = !!v; }); if (d?.x) me.x = d.x;

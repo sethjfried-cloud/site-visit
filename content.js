@@ -3,6 +3,7 @@ const CONTENT = {
   intro: {
     name: 'You’ve got a site visit',
     line: 'Three customers are stuck and the last stop is yours. Walk right, or click where you want to go.',
+    touch: 'Three customers are stuck and the last stop is yours. Hold an arrow to walk, or tap a stop below.',
   },
   outro: { name: 'Every light is on', line: 'That’s the job. The resume has the rest.' },
   stops: [
@@ -116,7 +117,9 @@ const CONTENT = {
     },
   ],
   resume: {
-    line: 'Seth finds what’s really broken, builds the fix and gets people using it.',
+    name: 'Seth J. Fried',
+    place: 'New York, NY',
+    line: 'Finds what’s really broken, builds the fix and gets people using it.',
     link: ['linkedin.com/in/sethfried', 'https://www.linkedin.com/in/sethfried'],
     stats: [
       ['500,000+', 'royalty rows loaded and checked'],
@@ -124,30 +127,32 @@ const CONTENT = {
       ['3,000+', 'influencers in one automated network'],
       ['200+', 'artists’ campaigns, under $1 CPM'],
     ],
-    // Role, where and when, the headline, then the detail.
+    // Role, employer, dates, the headline, then the detail.
     jobs: [
-      ['Independent systems builder', 'Contract, 2026 to present', 'Turns messy data into systems people can trust.', [
+      ['Independent systems builder', 'Contract', '2026 to present', 'Turns messy data into systems people can trust.', [
         'Royalties: built a pilot that loaded and checked 500,000+ rows of real client statements, applied each deal’s terms and drafted the journal entries.',
         'Investing: built near-live analytics on 3,000+ companies, an investor CRM, and automations across Gmail, Calendar, Drive and WhatsApp that report their own health.',
       ]],
-      ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica. April 2025 to June 2026', 'Built a record label’s operating system from the ground up.', [
+      ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica', 'April 2025 to June 2026', 'Built a record label’s operating system from the ground up.', [
         'Built one Airtable and Make system designed for the whole label and its 15 to 20 artists. It covered a handful of departments’ operations, with a core team of five or six using it.',
         'Gave a brand-new department everything it needed to run: tours, shoots, edits, people and locations.',
         'Built two prediction tools that helped spot the label’s biggest song of the year, “Freakin’ Out” by Dexter and the Moonrocks.',
         'Connected the system to Claude through MCP, so leaders could put questions to the label’s own history.',
       ]],
-      ['Director of Digital Marketing', 'ALTER Music, New York. May 2023 to April 2025', 'Automated an influencer network 3,000 strong.', [
+      ['Director of Digital Marketing', 'ALTER Music, New York', 'May 2023 to April 2025', 'Automated an influencer network 3,000 strong.', [
         'Built the tools that scored creators, handled communication and tracked payments.',
         'Improved marketing spend by more than 15% and lifted engagement 20% on average.',
       ]],
-      ['Digital Marketing Partner', 'Muuser, New York. August 2019 to May 2023', 'Put data behind the music for 200+ artists.', [
+      ['Digital Marketing Partner', 'Muuser, New York', 'August 2019 to May 2023', 'Put data behind the music for 200+ artists.', [
         'Paired songs with emerging creators for artists including Megan Thee Stallion, Sabrina Carpenter and Kendrick Lamar, at an average CPM under $1.',
         'Raised engagement 30% with A/B-tested creative.',
       ]],
-      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset. October 2016 to November 2018', 'Top 10 salesperson in the US Northeast, with three promotions in a row.', [
+      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset', 'October 2016 to November 2018', 'Top 10 salesperson in the US Northeast, with three promotions in a row.', [
         'Ran 90+ test drives a month and helped lift sales conversions 30%.',
       ]],
-      ['BA, Shifting Paradigms in Music, Business and Communication', 'Muhlenberg College, 2016', 'Designed his own major, then graduated magna cum laude.', [
+    ],
+    school: [
+      ['BA, Shifting Paradigms in Music, Business and Communication', 'Muhlenberg College', '2016', 'Designed a new major, then graduated magna cum laude.', [
         'Phi Beta Kappa and Presidential Scholarship.',
       ]],
     ],

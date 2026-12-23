@@ -3,12 +3,13 @@
 <title>Seth's site visit</title>
 <meta name="claude:search" content="A small pixel-art side-scrolling game that works as an interactive resume. The player walks through falling snow to four stops, solves a short puzzle about scoping, building or testing AI systems, and turns the lights on. Dark charcoal night scene with grey pixel snow and a plain resume view.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <canvas id="world" aria-hidden="true"></canvas><canvas id="snow" aria-hidden="true"></canvas>
-<header><span>Prototype with sample content</span><button id="resume">Resume</button></header>
+<header><span>Prototype with sample content</span><button id="resume" class="quiet">Resume</button></header>
 <main><div id="say" aria-live="polite"><h1>You’ve got a site visit</h1><p>Three customers are stuck and the last stop is yours. Walk right, or click where you want to go.</p></div>
 <button id="enter" hidden>Go in</button></main>
+<div id="pad"><button id="left" aria-label="Walk left"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M5 0h1v8H5V7H4V6H3V5H2V3h1V2h1V1h1z"/></svg></button><button id="right" aria-label="Walk right"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0H2v8h1V7h1V6h1V5h1V3H5V2H4V1H3z"/></svg></button></div>
 <nav aria-label="Stops" id="stops"></nav>
 <dialog id="panel" aria-labelledby="ptitle"></dialog>
 <script src="content.js"></script><script src="game.js"></script></body></html>

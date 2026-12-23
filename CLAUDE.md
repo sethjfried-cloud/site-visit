@@ -4,5 +4,6 @@ The look and gameplay at commit `cc83ac3` are signed off. Keep them exactly as t
 
 - Real resume content goes into the `story` blocks in `content.js` and the resume view.
 - The live agent is added inside the last stop.
+- Approved since then: anonymous label story, formal resume page, quiet resume link until the last stop, touch controls.
 - Any other visible change needs the owner's approval first.
 - This repo is public. Never commit API keys, contact details or confidential customer information.

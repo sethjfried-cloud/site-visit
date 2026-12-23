@@ -131,10 +131,10 @@ const CONTENT = {
         'Investing: built near-live analytics on 3,000+ companies, an investor CRM, and automations across Gmail, Calendar, Drive and WhatsApp that report their own health.',
       ]],
       ['Director of Technology Evolution', 'Big Loud Rock, Santa Monica. April 2025 to June 2026', 'Built a record label’s operating system from the ground up.', [
-        'Built one Airtable and Make system to run operations for 15 to 20 artists, used by a core team of five or six.',
+        'Built one Airtable and Make system designed for the whole label and its 15 to 20 artists. It covered a handful of departments’ operations, with a core team of five or six using it.',
         'Gave a brand-new department everything it needed to run: tours, shoots, edits, people and locations.',
         'Built two prediction tools that helped spot the label’s biggest song of the year, “Freakin’ Out” by Dexter and the Moonrocks.',
-        'Connected it to Claude through MCP, so leaders could put questions to the label’s own history.',
+        'Connected the system to Claude through MCP, so leaders could put questions to the label’s own history.',
       ]],
       ['Director of Digital Marketing', 'ALTER Music, New York. May 2023 to April 2025', 'Automated an influencer network 3,000 strong.', [
         'Built the tools that scored creators, handled communication and tracked payments.',
@@ -144,7 +144,7 @@ const CONTENT = {
         'Paired songs with emerging creators for artists including Megan Thee Stallion, Sabrina Carpenter and Kendrick Lamar, at an average CPM under $1.',
         'Raised engagement 30% with A/B-tested creative.',
       ]],
-      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset. October 2016 to November 2018', 'Top 10 in the US Northeast, with three promotions in a row.', [
+      ['Owner Advisor and Customer Experience Specialist', 'Tesla, Manhasset. October 2016 to November 2018', 'Top 10 salesperson in the US Northeast, with three promotions in a row.', [
         'Ran 90+ test drives a month and helped lift sales conversions 30%.',
       ]],
       ['BA, Shifting Paradigms in Music, Business and Communication', 'Muhlenberg College, 2016', 'Designed his own major, then graduated magna cum laude.', [
